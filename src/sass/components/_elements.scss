@@ -421,82 +421,105 @@ ul.projects {
   }
 }
 
-#projects-index ul.projects {
-  @if variables.$use-project-tiles {
-    &.root {
-      display: flex;
-      flex-wrap: wrap;
-      margin-right: -(variables.$padding-side * .5);
-      margin-left: -(variables.$padding-side * .5);
+// Compact cards: groups with several levels come first, in full width and in columns, the small ones follow in a grid.
+#projects-index {
+  ul.projects.root {
+    @if variables.$use-project-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+      gap: variables.$padding-side * .6;
 
       > li {
-        display: block;
-        box-sizing: border-box;
-        flex: 0 1 auto;
-        width: 100%;
-        margin-right: variables.$padding-side * .5;
-        margin-left: variables.$padding-side * .5;
         padding: variables.$panel-body-padding;
         border: 1px solid variables.$panel-border;
-        border-radius: variables.$border-radius-base;
+        border-radius: variables.$border-radius-large;
         background-color: variables.$panel-bg;
         color: variables.$panel-color;
 
-        @media screen and (min-width: variables.$screen-sm-min) { width: calc(50% - #{variables.$padding-side}); }
+        &:has(ul ul) {
+          grid-column: 1 / -1;
+          order: -1;
 
-        @media screen and (min-width: variables.$screen-md-min) { width: calc(33.333% - #{variables.$padding-side}); }
+          > ul.projects {
+            padding-left: 0;
+            columns: 230px;
+            column-gap: variables.$padding-side * 1.5;
+            border-left: 0;
 
-        @media screen and (min-width: variables.$screen-lg-min) { width: calc(25% - #{variables.$padding-side}); }
+            > li {
+              margin: 0;
+              padding-bottom: variables.$line-height-computed * .6;
+              break-inside: avoid;
+            }
+
+            > li > div > a.project {
+              font-weight: variables.$font-weight-bold;
+            }
+          }
+        }
       }
     }
   }
 
-  ul.projects {
-    border-left: 2px solid variables.$gray-400;
+  ul.projects ul.projects {
+    margin: variables.$line-height-computed * .2 0 0 2px;
+    padding-left: variables.$padding-side * .6;
+    border-left: 1px solid rgba(variables.$white, .2);
   }
 
-  li {
-    &.root {
-      margin-bottom: variables.$line-height-computed;
-    }
+  div.root,
+  div.child {
+    padding: 2px 0;
+  }
 
-    &.child {
-      margin-top: variables.$line-height-computed * .5;
-    }
-
-    svg.icon-svg {
-      margin-left: variables.$icon-space;
-    }
+  div.root {
+    margin-bottom: variables.$line-height-computed * .2;
   }
 
   a.project {
-    font-size: variables.$font-size-h3;
-    font-weight: variables.$font-weight-bold;
-
-    &.child {
-      font-weight: variables.$font-weight-normal;
-    }
-  }
-
-  a {
+    display: inline;
     color: variables.$text-color;
+    font-size: 1em;
+    font-weight: variables.$font-weight-normal;
+
+    &.root {
+      font-size: variables.$font-size-h4;
+      font-weight: variables.$font-weight-bold;
+    }
+
+    &:hover {
+      color: variables.$link-hover-color;
+    }
   }
 
-  div.wiki {
-    ul li {
-      list-style-type: initial;
+  svg.icon-svg {
+    width: 14px;
+    height: 14px;
+    margin-left: variables.$icon-space;
+  }
+
+  // Only the beginning of the description, the rest is on the overview page of the project
+  div.wiki.description {
+    display: -webkit-box;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    color: variables.$text-color-light;
+    font-size: variables.$font-size-small;
+    line-height: variables.$headings-line-height;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    p {
+      margin: 0;
     }
 
-    ol li {
-      list-style-type: decimal;
+    table {
+      display: none;
     }
 
-    h2, h3, h4 {
-      font-size: 1.2em;
-    }
-
-    h5, h6 {
-      font-size: 1.1em;
+    a {
+      color: variables.$link-color;
     }
   }
 }

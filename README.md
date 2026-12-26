@@ -35,6 +35,7 @@ It is a standalone dark theme: it does not switch between light and dark, and it
 | Code blocks | Light syntax highlighting palette | Dark palette inspired by GitHub, on a `#0d1b2a` background |
 | Commonmark alerts | Darkened titles | Lightened titles |
 | Calendar | Pale yellow issue cards | Dark issue cards |
+| Projects list | Equal columns, one for each top-level project | Compact cards, project groups with several levels in full width and in columns |
 | Editor toolbar | Dark icons | Inverted, light icons |
 | Select2 fields, Agile boards | Light | Dark |
 | Redmine Backlogs plugin | Supported | **Not supported**, its styles have been removed |
