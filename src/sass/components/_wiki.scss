@@ -205,7 +205,7 @@ div.wiki {
   code {
     padding: .2em .33em;
     border-radius: variables.$border-radius-base;
-    background-color: color.adjust(variables.$gray-500, $alpha: -.5);
+    background-color: variables.$code-inline-bg;
     font-size: variables.$font-size-small;
   }
 
@@ -226,7 +226,7 @@ div.wiki {
       padding: variables.$wiki-copy-pre-padding;
       border: 1px solid variables.$component-border;
       border-radius: variables.$border-radius-base;
-      background: variables.$white;
+      background: variables.$component-bg;
       cursor: pointer;
     }
   }
@@ -236,8 +236,9 @@ div.wiki {
     margin-bottom: 1.15em;
     padding: 12px 15px;
     overflow: auto hidden;
+    border: 1px solid variables.$code-block-border;
     border-radius: variables.$border-radius-base;
-    background-color: color.adjust(variables.$gray-500, $alpha: -.7);
+    background-color: variables.$code-block-bg;
     font-size: variables.$font-size-small;
 
     code {

@@ -50,7 +50,7 @@ table.gantt-table {
     }
 
     &.nwday {
-      background-color: variables.$gantt-header-bg;
+      background-color: variables.$table-bg-hover;
       color: variables.$gantt-header-text;
     }
   }

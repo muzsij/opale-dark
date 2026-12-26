@@ -1,65 +1,67 @@
+@use "../variables";
+
 .syntaxhl {
-  color: #24292e;
+  color: variables.$syntax-text;
 
   .hll {
-    background-color: #ffc;
+    background-color: variables.$syntax-highlight-bg;
   }
 
   // Comment
   .c {
-    color: #6a737d;
+    color: variables.$syntax-comment;
   }
 
   // Keyword
   .k {
-    color: #d73a49;
+    color: variables.$syntax-keyword;
   }
 
   // Comment.Hashbang
   .ch {
-    color: #6a737d;
+    color: variables.$syntax-comment;
   }
 
   // Comment.Multiline
   .cm {
-    color: #6a737d;
+    color: variables.$syntax-comment;
   }
 
   // Comment.Preproc
   .cp {
-    color: #d73a49;
+    color: variables.$syntax-keyword;
   }
 
   // Comment.PreprocFile
   .cpf {
-    color: #032f62;
+    color: variables.$syntax-string;
   }
 
   // Comment.Single
   .c1 {
-    color: #6a737d;
+    color: variables.$syntax-comment;
   }
 
   // Comment.Special
   .cs {
-    color: #6a737d;
+    color: variables.$syntax-comment;
   }
 
   // Generic.Deleted
   .gd {
-    background-color: #ffeef0;
-    color: #b31d28;
+    background-color: variables.$syntax-deleted-bg;
+    color: variables.$syntax-deleted-text;
   }
 
   // Generic.Heading
   .gh {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Generic.Inserted
   .gi {
-    background-color: #f0fff4;
-    color: #22863a;
+    background-color: variables.$syntax-inserted-bg;
+    color: variables.$syntax-inserted-text;
   }
 
   // Generic.Strong
@@ -69,252 +71,252 @@
 
   // Generic.Subheading
   .gu {
-    color: #6f42c1;
+    color: variables.$syntax-entity;
     font-weight: bold;
   }
 
   // Generic.Traceback
   .gt {
-    color: #04d;
+    color: variables.$syntax-keyword;
   }
 
   // Keyword.Constant
   .kc {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Keyword.Declaration
   .kd {
-    color: #d73a49;
+    color: variables.$syntax-keyword;
   }
 
   // Keyword.Namespace
   .kn {
-    color: #d73a49;
+    color: variables.$syntax-keyword;
   }
 
   // Keyword.Pseudo
   .kp {
-    color: #d73a49;
+    color: variables.$syntax-keyword;
   }
 
   // Keyword.Reserved
   .kr {
-    color: #d73a49;
+    color: variables.$syntax-keyword;
   }
 
   // Keyword.Type
   .kt {
-    color: #d73a49;
+    color: variables.$syntax-keyword;
   }
 
   // Literal.Number
   .m {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Literal.String
   .s {
-    color: #032f62;
+    color: variables.$syntax-string;
   }
 
   // Name.Attribute
   .na {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Name.Builtin
   .nb {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Name.Class
   .nc {
-    color: #6f42c1;
+    color: variables.$syntax-entity;
   }
 
   // Name.Constant
   .no {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Name.Decorator
   .nd {
-    color: #6f42c1;
+    color: variables.$syntax-entity;
   }
 
   // Name.Entity
   .ni {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Name.Exception
   .ne {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Name.Function
   .nf {
-    color: #6f42c1;
+    color: variables.$syntax-entity;
   }
 
   // Name.Label
   .nl {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Name.Namespace
   .nn {
-    color: #6f42c1;
+    color: variables.$syntax-entity;
   }
 
   // Name.Tag
   .nt {
-    color: #22863a;
+    color: variables.$syntax-tag;
   }
 
   // Name.Variable
   .nv {
-    color: #24292e;
+    color: variables.$syntax-text;
   }
 
   // Operator
   .o {
-    color: #d73a49;
+    color: variables.$syntax-keyword;
   }
 
   // Operator.Word
   .ow {
-    color: #d73a49;
+    color: variables.$syntax-keyword;
   }
 
   // Text.Whitespace
   .w {
-    color: #bbb;
+    color: variables.$syntax-whitespace;
   }
 
   // Literal.Number.Bin
   .mb {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Literal.Number.Float
   .mf {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Literal.Number.Hex
   .mh {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Literal.Number.Integer
   .mi {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Literal.Number.Oct
   .mo {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Literal.String.Affix
   .sa {
-    color: #d73a49;
+    color: variables.$syntax-keyword;
   }
 
   // Literal.String.Backtick
   .sb {
-    color: #032f62;
+    color: variables.$syntax-string;
   }
 
   // Literal.String.Char
   .sc {
-    color: #032f62;
+    color: variables.$syntax-string;
   }
 
   // Literal.String.Delimiter
   .dl {
-    color: #d73a49;
+    color: variables.$syntax-keyword;
   }
 
   // Literal.String.Doc
   .sd {
-    color: #032f62;
+    color: variables.$syntax-string;
   }
 
   // Literal.String.Double
   .s2 {
-    color: #032f62;
+    color: variables.$syntax-string;
   }
 
   // Literal.String.Escape
   .se {
-    color: #032f62;
+    color: variables.$syntax-string;
   }
 
   // Literal.String.Heredoc
   .sh {
-    color: #032f62;
+    color: variables.$syntax-string;
   }
 
   // Literal.String.Interpol
   .si {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Literal.String.Other
   .sx {
-    color: #032f62;
+    color: variables.$syntax-string;
   }
 
   // Literal.String.Regex
   .sr {
-    color: #032f62;
+    color: variables.$syntax-string;
   }
 
   // Literal.String.Single
   .s1 {
-    color: #032f62;
+    color: variables.$syntax-string;
   }
 
   // Literal.String.Symbol
   .ss {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Name.Builtin.Pseudo
   .bp {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Name.Function.Magic
   .fm {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Name.Variable.Class
   .vc {
-    color: #24292e;
+    color: variables.$syntax-text;
   }
 
   // Name.Variable.Global
   .vg {
-    color: #24292e;
+    color: variables.$syntax-text;
   }
 
   // Name.Variable.Instance
   .vi {
-    color: #24292e;
+    color: variables.$syntax-text;
   }
 
   // Name.Variable.Magic
   .vm {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 
   // Literal.Number.Integer.Long
   .il {
-    color: #005cc5;
+    color: variables.$syntax-constant;
   }
 }

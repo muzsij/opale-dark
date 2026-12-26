@@ -41,6 +41,15 @@
     overflow-x: visible;
   }
 
+  // Backgrounds are not printed, the light syntax colors would be unreadable
+  div.wiki pre,
+  div.wiki code,
+  .syntaxhl,
+  .syntaxhl span {
+    background-color: transparent !important;
+    color: variables.$black !important;
+  }
+
   a {
     // stylelint-disable declaration-no-important
     padding: 0 !important;

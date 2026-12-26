@@ -173,6 +173,27 @@ $wiki-line-height:              1.6 !default;
 $wiki-preview-bg:               $body-bg !default;
 $wiki-copy-pre-padding:         0 3px 3px 3px !default;
 
+
+// Code blocks and syntax highlighting (based on GitHub's dark palette)
+
+$code-inline-bg:                rgba($white, .12) !default;
+$code-block-bg:                 #0d1b2a !default;
+$code-block-border:             #0f3460 !default;
+
+$syntax-text:                   #e6edf3 !default;
+$syntax-comment:                #9aa4af !default;
+$syntax-keyword:                #ff7b72 !default;
+$syntax-string:                 #a5d6ff !default;
+$syntax-constant:               #79c0ff !default;
+$syntax-entity:                 #d2a8ff !default;
+$syntax-tag:                    #7ee787 !default;
+$syntax-whitespace:             #6e7681 !default;
+$syntax-highlight-bg:           rgba($yellow, .2) !default;
+$syntax-deleted-bg:             #67060c !default;
+$syntax-deleted-text:           #ffdcd7 !default;
+$syntax-inserted-bg:            #033a16 !default;
+$syntax-inserted-text:          #aff5b4 !default;
+
 $toc-bg:                        #16213e !default;
 $toc-border:                    #0f3460 !default;
 $toc-text:                      $text-color !default;
