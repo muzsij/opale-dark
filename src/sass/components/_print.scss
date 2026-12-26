@@ -11,8 +11,88 @@
   #wiki_add_attachment,
   .hide-when-print,
   .contextual,
-  .other-formats {
-    display: none;
+  .other-formats,
+  #sticky-issue-header,
+  .copy-pre-content-link {
+    display: none !important;
+  }
+
+  // Print dark text on white paper, whatever the colors of the theme are.
+  // Browsers can also print backgrounds, so these have to be removed too.
+  html,
+  body,
+  #wrapper {
+    background: variables.$white !important;
+    color: variables.$black !important;
+  }
+
+  #wrapper * {
+    box-shadow: none !important;
+    color: variables.$black !important;
+    text-shadow: none !important;
+
+    &::before,
+    &::after {
+      background-color: transparent !important;
+      color: variables.$black !important;
+    }
+
+    &:not(table.progress td, .task, .diff_in, .diff_out) {
+      background-color: transparent !important;
+    }
+  }
+
+  // Redmine loads the styles of the file viewer for screens only
+  #wrapper table.filecontent {
+    border-collapse: collapse;
+
+    th.line-num {
+      width: 1%;
+      padding-right: .8em;
+      text-align: right;
+      vertical-align: top;
+
+      a::after,
+      &[data-txt]::after {
+        content: attr(data-txt);
+        display: inline !important;
+      }
+    }
+
+    td.line-code {
+      text-align: left;
+
+      div,
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+      }
+    }
+  }
+
+  #wrapper .diff_in,
+  #wrapper .diff_out {
+    print-color-adjust: exact;
+  }
+
+  #wrapper .diff_in {
+    background-color: variables.shade(variables.$green, 100) !important;
+  }
+
+  #wrapper .diff_out {
+    background-color: variables.shade(variables.$red, 100) !important;
+  }
+
+  // Bars are meaningless without their background
+  table.progress td,
+  .gantt-table .task {
+    print-color-adjust: exact;
+  }
+
+  #wrapper table.progress td.todo,
+  #wrapper .gantt-table .task_todo:not(.project, .version) {
+    border-color: variables.$gray-600;
+    background-color: variables.$gray-400 !important;
   }
 
   .pagination {
@@ -39,15 +119,6 @@
 
   .autoscroll {
     overflow-x: visible;
-  }
-
-  // Backgrounds are not printed, the light syntax colors would be unreadable
-  div.wiki pre,
-  div.wiki code,
-  .syntaxhl,
-  .syntaxhl span {
-    background-color: transparent !important;
-    color: variables.$black !important;
   }
 
   a {
