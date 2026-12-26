@@ -158,8 +158,7 @@ src/sass/
 ├── functions/           # Custom Sass functions
 ├── mixins/              # Reusable mixins
 ├── components/          # Redmine component styles
-├── vendor/              # Third-party code (normalize, bootstrap, icons)
-└── plugins/             # Plugin-specific styles
+└── vendor/              # Third-party code (normalize, bootstrap, icons)
 ```
 
 ### Error Handling
@@ -211,4 +210,4 @@ Add dark mode support for calendar component
 
 - Never include `node_modules` in production
 - The `src/sass/vendor/` directory is excluded from linting
-- Output CSS goes to `stylesheets/application.css` and `plugins/` directories
+- Output CSS goes to `stylesheets/application.css`

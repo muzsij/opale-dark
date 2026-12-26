@@ -36,19 +36,6 @@ module.exports = function (grunt) {
         files: {
           'stylesheets/application.css': '<%= src %>sass/application.scss'
         }
-      },
-
-      plugins: {
-        files: [
-          {
-            expand: true,
-            cwd: '<%= src %>sass/plugins/',
-            src: '**/*.scss',
-            dest: 'plugins/',
-            ext: '.css',
-            extDot: 'last'
-          }
-        ]
       }
     },
 
@@ -63,12 +50,6 @@ module.exports = function (grunt) {
         src: [
           'stylesheets/*.css'
         ]
-      },
-
-      plugins: {
-        src: [
-          'plugins/**/*.css'
-        ]
       }
     },
 
@@ -76,11 +57,6 @@ module.exports = function (grunt) {
       theme: {
         files: ['src/sass/components/*.scss', 'src/sass/_*.scss'],
         tasks: ['css-theme']
-      },
-
-      plugins: {
-        files: ['src/sass/plugins/**/*.scss', 'src/sass/_*.scss'],
-        tasks: ['css-plugins']
       }
     }
   })
@@ -91,7 +67,6 @@ module.exports = function (grunt) {
   grunt.loadNpmTasks('grunt-contrib-watch')
 
   grunt.registerTask('css-theme', ['copy', 'sass:theme', 'postcss:theme'])
-  grunt.registerTask('css-plugins', ['copy', 'sass:plugins', 'postcss:plugins'])
 
   grunt.registerTask('default', ['css-theme'])
 }

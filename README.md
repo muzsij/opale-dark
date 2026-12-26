@@ -51,16 +51,6 @@ If deploying to a sub-uri, set the relative URL root as follows: `bundle exec ra
 
 If you still experience issues with missing assets in the browser, try removing the public/assets directory before re-running the precompile: `bundle exec rake assets:clobber RAILS_ENV=production`.
 
-## About Redmine Backlogs plugin
-
-This theme also features a new look for [Redmine Backlogs](https://github.com/maedadev/redmine_backlogs) plugin.
-
-To install it, simply copy the stylesheets from the archive provided in the assets of a release, and overwrite files in `{redmine}/plugins/redmine_backlogs/assets/stylesheets`.
-
-You can also build the stylesheets yourself from the sources using the command : `npm run build:plugins`. The stylesheets will then be available in the `plugins/redmine_backlogs/` directory.
-
-Then restart Redmine.
-
 ## Contributing
 
 [Bug reports](https://github.com/gagnieray/opale/issues) and [Pull requests](https://github.com/gagnieray/opale/pulls) are welcome.
