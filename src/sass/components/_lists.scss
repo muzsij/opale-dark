@@ -33,7 +33,7 @@ table.list {
     border: 2px solid variables.$table-border-color;
     border-width: variables.$table-list-header-border;
     background-color: variables.$table-list-header-bg;
-    color: #e0e0e0;
+    color: variables.$text-color;
     vertical-align: bottom;
 
     @if variables.$table-list-header-bg == variables.$body-bg {
@@ -43,7 +43,7 @@ table.list {
     }
 
     a {
-      color: #e0e0e0;
+      color: variables.$text-color;
     }
 
     .icon-svg {
@@ -72,16 +72,8 @@ table.list {
 
     &.id,
     &.issue_id,
-    &.legacy_id,
-    &.parent,
-    &.relations,
-    &.tracker {
-      width: 2%;
-    }
-
-    &.id,
-    &.issue_id,
     &.legacy_id {
+      width: 2%;
       font-weight: variables.$font-weight-bold;
     }
 
@@ -91,6 +83,10 @@ table.list {
 
     &.attachments a {
       display: block;
+    }
+
+    &.short_description {
+      text-align: left;
     }
   }
 
@@ -141,8 +137,12 @@ table.list {
     &.estimated_hours,
     &.float,
     &.int,
+    &.estimated_hours,
+    &.total_estimated_hours,
     &.remaining_hours,
+    &.estimated_remaining_hours,
     &.spent_hours,
+    &.total_spent_hours,
     &.story_points {
       text-align: right;
     }
@@ -394,8 +394,10 @@ tr.entry {
 
     @if variables.$color-priorities {
       @each $priority-id, $priority-color in variables.$priority-color-map {
-        &.priority-#{$priority-id} {
-          background-color: color.adjust(map.get($priority-color, background), $alpha: variables.$table-color-hover-factor);
+        @if $priority-id != "default" {
+          &.priority-#{$priority-id} {
+            background-color: color.adjust(map.get($priority-color, background), $alpha: variables.$table-color-hover-factor);
+          }
         }
       }
     }
@@ -619,10 +621,10 @@ tr.wiki-page-version {
 
 tr.version {
   &.closed {
-    color: variables.$gray-700;
+    color: variables.$text-color-light;
 
     a {
-      color: variables.$gray-700;
+      color: variables.$text-color-light;
     }
   }
 
@@ -804,7 +806,7 @@ table.list.enumerations {
 
   span.description {
     display: block;
-    color: variables.$gray-700;
+    color: variables.$text-color-light;
     font-style: italic;
   }
 }
@@ -837,15 +839,18 @@ table.list.enumerations {
     }
 
     .time {
-      color: variables.$gray-700;
+      color: variables.$text-color-light;
     }
 
     @if variables.$use-gravatars {
       .gravatar {
-        top: 0;
         margin-top: -2px;
         margin-right: $activity-avatar-space;
         float: left;
+      }
+
+      .avatar {
+        margin-right: $activity-avatar-space;
       }
     }
   }

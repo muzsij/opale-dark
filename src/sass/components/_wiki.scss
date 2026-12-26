@@ -79,7 +79,7 @@ div.wiki {
   }
 
   h6, .h6 {
-    color: variables.$gray-700;
+    color: variables.$text-color-light;
     font-size: variables.$font-size-h6;
   }
 
@@ -432,12 +432,22 @@ p.footnote {
       border-color: map.get($markdown-alert-color, color);
 
       .markdown-alert-title {
-        color: color.adjust(map.get($markdown-alert-color, color), $lightness: -10%);
+        color: color.adjust(map.get($markdown-alert-color, color), $lightness: 17%);
 
         svg {
-          stroke: color.adjust(map.get($markdown-alert-color, color), $lightness: -10%);
+          stroke: color.adjust(map.get($markdown-alert-color, color), $lightness: 17%);
         }
       }
+    }
+  }
+
+  ul.projects & {
+    padding-left: 5px;
+
+    p,
+    ul,
+    ol {
+      margin-bottom: .5em;
     }
   }
 }

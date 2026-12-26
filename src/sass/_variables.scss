@@ -47,11 +47,13 @@ $shade-map: (
   50:                           87.5%,
   100:                          80%,
   200:                          65%,
+  250:                          50%,
   300:                          40%,
   400:                          20%,
   500:                          0%,
   600:                          20%,
   700:                          40%,
+  750:                          50%,
   800:                          65%,
   900:                          80%,
   950:                          87.5%
@@ -66,38 +68,40 @@ $shade-map: (
 $gray-50:                       shade($gray, 50) !default;
 $gray-100:                      shade($gray, 100) !default;
 $gray-200:                      shade($gray, 200) !default;
+$gray-250:                      shade($gray, 250) !default;
 $gray-300:                      shade($gray, 300) !default;
 $gray-400:                      shade($gray, 400) !default;
 $gray-500:                      $gray !default;
 $gray-600:                      shade($gray, 600) !default;
 $gray-700:                      shade($gray, 700) !default;
+$gray-750:                      shade($gray, 750) !default;
 $gray-800:                      shade($gray, 800) !default;
 $gray-900:                      shade($gray, 900) !default;
 $gray-950:                      shade($gray, 950) !default;
 
 $brand-primary:                 #003870 !default;
 $brand-text:                    $white !default;
-$brand-accent:                  shade($brand-primary, 100) !default;
+$brand-accent:                  shade($brand-primary, 50) !default;
 
-$brand-success:                 $green !default;
 $brand-info:                    $blue !default;
-$brand-warning:                 $orange !default;
-$brand-caution:                 $yellow !default;
+$brand-success:                 $green !default;
 $brand-important:               $purple !default;
+$brand-warning:                 $orange !default;
 $brand-danger:                  $red !default;
 
-$state-success:                 shade($green, 100) !default;
-$state-info:                    shade($blue, 100) !default;
-$state-warning:                 shade($orange, 100) !default;
-$state-caution:                 shade($yellow, 100) !default;
-$state-important:               shade($purple, 100) !default;
-$state-danger:                  shade($red, 100) !default;
+$state-info:                    shade($brand-info, 100) !default;
+$state-success:                 shade($brand-success, 100) !default;
+$state-important:               shade($brand-important, 100) !default;
+$state-warning:                 shade($brand-warning, 100) !default;
+$state-danger:                  shade($brand-danger, 100) !default;
 
 
 // Scaffolding
 
 $body-bg:                       #1a1a2e !default;
+$text-color-light:              #b0b0b0 !default;
 $text-color:                    #e0e0e0 !default;
+$text-color-dark:               $text-color !default;
 
 $link-color:                    #64b5f6 !default;
 $link-hover-color:              #aad3f4 !default;
@@ -206,7 +210,7 @@ $component-border:              #0f3460 !default;
 
 $component-active-color:        $brand-text !default;
 $component-active-bg:           $brand-primary !default;
-$component-active-border:       $brand-primary !default;
+$component-active-border:       $component-active-bg !default;
 
 $font-size-list:                .92em !default;
 
@@ -250,6 +254,18 @@ $status-default-colors-map: (
     background:                 shade($blue, 500),
     color:                      $white
   ),
+  status-2: (
+    background:                 shade($orange, 500),
+    color:                      shade($orange, 950)
+  ),
+  status-3: (
+    background:                 shade($green, 600),
+    color:                      $white
+  ),
+  status-4: (
+    background:                 shade($purple, 500),
+    color:                      $white
+  ),
   closed: (
     background:                 shade($red, 500),
     color:                      $white
@@ -266,11 +282,11 @@ $priority-icon-space:           5px !default;
 $priority-default-icons-map: (
   lowest: (
     icon:                       tabler-icons.$ti-icon-arrow-down,
-    color:                      $green
+    color:                      shade($blue, 400)
   ),
   low2: (
     icon:                       tabler-icons.$ti-icon-chevrons-down,
-    color:                      color.mix($teal, $green)
+    color:                      color.mix($teal, $blue)
   ),
   low3: (
     icon:                       tabler-icons.$ti-icon-chevron-down,
@@ -278,15 +294,15 @@ $priority-default-icons-map: (
   ),
   default: (
     icon:                       tabler-icons.$ti-icon-equal,
-    color:                      $blue
+    color:                      $text-color
   ),
   high5: (
     icon:                       tabler-icons.$ti-icon-chevron-up,
-    color:                      $purple
+    color:                      $orange
   ),
   high4: (
     icon:                       tabler-icons.$ti-icon-chevron-up,
-    color:                      $orange
+    color:                      shade($orange, 600)
   ),
   high3: (
     icon:                       tabler-icons.$ti-icon-chevrons-up,
@@ -306,58 +322,58 @@ $priority-icons-map:            map.merge($priority-default-icons-map, $priority
 
 $priority-default-color-map: (
   lowest: (
-    border:                     shade($green, $table-color-border-shade),
-    background:                 $green,
-    color:                      $text-color,
-    link:                       shade($green, 700),
+    border:                     shade($blue, $table-color-border-shade),
+    background:                 shade($blue, 100),
+    color:                      $gray-950,
+    link:                       shade($blue, 700),
   ),
   low2: (
-    border:                     shade(color.mix($teal, $green), $table-color-border-shade),
-    background:                 color.mix($teal, $green),
-    color:                      $text-color,
-    link:                       shade(color.mix($teal, $green), 700),
+    border:                     shade(color.mix($teal, $blue), $table-color-border-shade),
+    background:                 shade(color.mix($teal, $blue), 200),
+    color:                      $gray-950,
+    link:                       shade(color.mix($teal, $blue), 700),
   ),
   low3: (
     border:                     shade($teal, $table-color-border-shade),
-    background:                 $teal,
-    color:                      $text-color,
+    background:                 shade($teal, 300),
+    color:                      $gray-950,
     link:                       shade($teal, 700),
   ),
   default: (
-    border:                     shade($blue, $table-color-border-shade),
-    background:                 $blue,
+    border:                     shade($text-color, $table-color-border-shade),
+    background:                 transparent,
     color:                      $text-color,
-    link:                       shade($blue, 700),
+    link:                       inherit,
   ),
   high5: (
-    border:                     shade($purple, $table-color-border-shade),
-    background:                 $purple,
-    color:                      $text-color,
-    link:                       shade($purple, 700),
+    border:                     shade($orange, $table-color-border-shade),
+    background:                 shade($orange, 200),
+    color:                      $gray-950,
+    link:                       shade($orange, 700),
   ),
   high4: (
     border:                     shade($orange, $table-color-border-shade),
-    background:                 $orange,
-    color:                      $text-color,
+    background:                 shade($orange, 300),
+    color:                      $gray-950,
     link:                       shade($orange, 700),
   ),
   high3: (
     border:                     shade(color.mix($red, $orange), $table-color-border-shade),
-    background:                 color.mix($red, $orange),
-    color:                      $text-color,
+    background:                 shade(color.mix($red, $orange), 300),
+    color:                      $gray-950,
     link:                       shade(color.mix($red, $orange), 700),
   ),
   high2: (
     border:                     shade($red, $table-color-border-shade),
-    background:                 $red,
-    color:                      $text-color,
+    background:                 shade($red, 300),
+    color:                      $gray-950,
     link:                       shade($red, 700),
   ),
   highest: (
     border:                     shade($red, $table-color-border-shade),
-    background:                 $red,
-    color:                      $text-color,
-    link:                       shade($red, 700),
+    background:                 shade($red, 400),
+    color:                      $gray-950,
+    link:                       shade($red, 800),
   )
 ) !default;
 $priority-custom-color-map:     () !default;
@@ -374,31 +390,31 @@ $tracker-default-text:          $white !default;
 
 $tracker-default-colors-map: (
   1: (
-    background:                 $red,
+    background:                 shade($red, 500),
     color:                      $white
   ),
   2: (
-    background:                 $blue,
+    background:                 shade($blue, 500),
     color:                      $white
   ),
   3: (
-    background:                 $green,
+    background:                 shade($green, 600),
     color:                      $white
   ),
   4: (
-    background:                 $purple,
+    background:                 shade($purple, 600),
     color:                      $white
   ),
   5: (
-    background:                 $orange,
-    color:                      $white
+    background:                 shade($orange, 500),
+    color:                      shade($orange, 950)
   ),
   6: (
-    background:                 $teal,
-    color:                      $white
+    background:                 shade($teal, 500),
+    color:                      shade($teal, 950)
   ),
   7: (
-    background:                 $indigo,
+    background:                 shade($indigo, 500),
     color:                      $white
   )
 ) !default;
@@ -488,6 +504,11 @@ $icon-color-map: (
 ) !default;
 
 
+// Admin menu icons
+
+$admin-menu-icon-color:         $text-color-light !default;
+
+
 // Highlights
 
 $highlight-bg:                  color.scale($yellow, $saturation: -30%, $lightness: -60%) !default;
@@ -559,18 +580,20 @@ $flyout-menu-header-bg:         shade($header-bg, 800) !default;
 $flyout-menu-header-border:     shade($header-bg, 800) !default;
 $flyout-menu-header-text:       $white !default;
 
+$quick-search-label-bg:         $top-menu-bg !default;
 $quick-search-width:            200px !default;
 $quick-search-border:           $input-border !default;
 $quick-search-border-focus:     shade($header-bg, 800) !default;
+$quick-search-border-radius:    0 $border-radius-small $border-radius-small 0 !default;
 $quick-search-box-width:        300px !default;
 $quick-search-dropdown-bg:      #16213e !default;
 $quick-search-dropdown-border:  #0f3460 !default;
 
 $logo-image-width:              60px !default;
 $logo-image-height:             40px !default;
-$logo-position-horizontal:      $header-padding-vertical !default;
+$logo-position-horizontal:      $header-padding-horizontal !default;
 $logo-position-vertical:        center !default;
-$logo-space:                    math.floor($header-padding-vertical * .5) !default;
+$logo-space:                    $header-padding-vertical !default;
 
 $main-menu-bg:                  #16213e !default;
 $main-menu-bg-hover:            #1a2744 !default;
@@ -599,9 +622,9 @@ $pagination-hover-color:        $white !default;
 $pagination-hover-bg:           #1a2744 !default;
 $pagination-hover-border:       #1a2744 !default;
 
-$pagination-active-color:       $brand-text !default;
-$pagination-active-bg:          $brand-primary !default;
-$pagination-active-border:      $brand-primary !default;
+$pagination-active-color:       $component-active-color !default;
+$pagination-active-bg:          $component-active-bg !default;
+$pagination-active-border:      $component-active-bg !default;
 
 $pagination-inactive-color:     $gray-500 !default;
 $pagination-inactive-bg:        #16213e !default;
@@ -633,6 +656,11 @@ $sidebar-link-active-bg:        $body-bg !default;
 $sidebar-link-active-border:    #0f3460 !default;
 $sidebar-link-active-side:      $red !default;
 $sidebar-link-active-text:      $white !default;
+$sidebar-switch-top-position:   1px !default;
+$sidebar-switch-size:           18px !default;
+$sidebar-switch-bg:             $component-bg !default;
+$sidebar-switch-hover-bg:       $sidebar-link-hover-bg !default;
+$sidebar-switch-border-color:   $component-border !default;
 
 
 // Flash messages (alerts)
@@ -694,7 +722,9 @@ $tooltip-link:                  $link-color !default;
 
 $issue-bg:                      #16213e !default;
 $issue-border:                  #0f3460 !default;
+$issue-text-light:              $text-color-light !default;
 $issue-text:                    $text-color !default;
+$issue-text-dark:               $text-color-dark !default;
 
 $issue-padding:                 15px !default;
 $issue-gravatar-size:           50px !default;
@@ -702,6 +732,27 @@ $issue-heading-size:            1.75 !default;
 
 $issue-attribute-padding-v:     3px !default;
 $issue-attribute-padding-h:     5px !default;
+
+
+// Context menu
+
+$context-menu-bg:               $component-bg !default;
+$context-menu-text:             $text-color !default;
+$context-menu-hover-bg:         rgba($white, .1) !default;
+$context-menu-disabled-text:    $text-color-light !default;
+
+
+// Gantt
+
+$gantt-header-bg:               $table-list-header-bg !default;
+$gantt-header-border:           $component-border !default;
+$gantt-header-text:             $text-color !default;
+
+
+// jsToolBar
+
+$jstoolbar-icon-filter:         invert(1) !default;
+$jstoolbar-hover-bg:            rgba($black, .15) !default;
 
 
 // Initials avatars colors
@@ -771,20 +822,20 @@ $mardown-alerts-margin:         $padding-small-horizontal !default;
 $mardown-alerts-padding:        $padding-small-horizontal !default;
 $mardown-alerts-border:         4px solid !default;
 $markdown-alerts-map: (
+  note: (
+    color:                      $brand-info
+  ),
   tip: (
     color:                      $brand-success
   ),
-  note: (
-    color:                      $brand-info
+  important: (
+    color:                      $brand-important
   ),
   warning: (
     color:                      $brand-warning
   ),
   caution: (
-    color:                      $brand-caution
-  ),
-  important: (
-    color:                      $brand-important
+    color:                      $brand-danger
   )
 ) !default;
 
@@ -815,12 +866,19 @@ $redmine-responsive-min:        900px !default;
 
 $login-form-width:              24em !default;
 $login-form-label-width:        8em !default;
+$login-form-bg:                 $component-bg !default;
+$login-form-border-color:       $component-border !default;
 $login-form-box-breakpoint:     $screen-xs-min !default;
 $login-form-adjustments-map: (
   -2: da en en-GB ko pl tr uk,
   1: fr hr nl sr-YU sv,
   2: el eu lt pt sk sr th
 ) !default;
+
+
+// Footer
+
+$footer-border-color:           $component-border !default;
 
 
 // Content widths

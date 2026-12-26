@@ -1,3 +1,4 @@
+@use "sass:color";
 @use "../variables";
 @use "../mixins/variants";
 
@@ -96,13 +97,22 @@ ul.cal {
       border: 1px solid variables.$table-border-color;
       border-right: 0;
       border-bottom: 0;
-      font-size: 1em;
-      line-height: 1.6;
+      font-size: .9em;
+      line-height: 1.25;
       vertical-align: top;
 
       p.day-num {
         font-size: 1.1em;
         text-align: right;
+
+        .day-value {
+            display: inline-flex;
+            position: relative;
+            align-items: center;
+            justify-content: center;
+            width: 1.5em;
+            height: 1.5em;
+        }
 
         .abbr-day {
           display: none;
@@ -124,6 +134,20 @@ ul.cal {
 
         p.day-num {
           font-weight: variables.$font-weight-bold;
+
+          .day-value {
+            color: variables.$white;
+            isolation: isolate;
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                border-radius: 50%;
+                background:  variables.$brand-info;
+            }
+          }
         }
       }
 
@@ -134,6 +158,15 @@ ul.cal {
 
       &.nwday:not(.odd) {
         background-color: variables.$table-bg-accent;
+      }
+
+      div.issue {
+        margin-bottom: variables.$padding-base-vertical;
+        padding: variables.$table-cell-padding;
+        border: 1px solid variables.$table-border-color;
+        border-radius: variables.$border-radius-base;
+        background: variables.$component-bg;
+        box-shadow: variables.$panel-shadow;
       }
     }
   }

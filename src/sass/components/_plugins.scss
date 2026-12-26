@@ -90,6 +90,10 @@
   margin-right: variables.$padding-side;
 }
 
+.nodata.nodata-left:not(:has(svg))::before {
+  float: left;
+}
+
 @media screen and (max-width: variables.$redmine-responsive-max) {
   body .dashboard {
     .splitcontentleft,
@@ -773,20 +777,34 @@ body div.banner_area {
 // Redmine Issues Panel
 // https://github.com/redmica/redmine_issues_panel
 
-.controller-issues_panel .issue-card .card-content {
-  @each $tracker-id, $tracker-colors in variables.$tracker-colors-map {
-    a.tracker-#{$tracker-id} {
-      background-color: map.get($tracker-colors, background);
-      color: map.get($tracker-colors, color);
+.controller-issues_panel {
+  table.list.issues-panel > tbody > tr:nth-child(n):hover {
+    background-color: inherit;
+  }
 
-      &:hover {
-        @if color.channel(map.get($tracker-colors, background), 'hue', $space: hsl) > 15deg and color.channel(map.get($tracker-colors, background), 'hue', $space: hsl) < 40deg {
-          background-color: color.adjust(color.adjust(map.get($tracker-colors, background), $hue: -8deg), $lightness: -8%);
-        } @else {
-          background-color: color.adjust(map.get($tracker-colors, background), $lightness: -10%);
+  .issue-card {
+      @each $priority-id, $priority-color in variables.$priority-color-map {
+        div.priority-#{$priority-id} {
+          box-shadow: 4px 0 0 0 color.adjust(map.get($priority-color, background)) inset;
         }
+      }
 
-        color: map.get($tracker-colors, color);
+    .card-content {
+      @each $tracker-id, $tracker-colors in variables.$tracker-colors-map {
+        a.tracker-#{$tracker-id} {
+          background-color: map.get($tracker-colors, background);
+          color: map.get($tracker-colors, color);
+
+          &:hover {
+            @if color.channel(map.get($tracker-colors, background), 'hue', $space: hsl) > 15deg and color.channel(map.get($tracker-colors, background), 'hue', $space: hsl) < 40deg {
+              background-color: color.adjust(color.adjust(map.get($tracker-colors, background), $hue: -8deg), $lightness: -8%);
+            } @else {
+              background-color: color.adjust(map.get($tracker-colors, background), $lightness: -10%);
+            }
+
+            color: map.get($tracker-colors, color);
+          }
+        }
       }
     }
   }
@@ -823,6 +841,254 @@ body div.banner_area {
 
     table.progress {
       width: 88%;
+    }
+  }
+}
+
+
+// Redmine Knowledgebase
+// https://www.redmine.org/plugins/redmine_knowledgebase
+
+table.list {
+  th {
+    .desc,
+    .asc {
+      @include variants.ti-icon-style("after");
+
+      background-image: none;
+    }
+
+    .desc::after {
+      @include variants.ti-icon-variant(tabler-icons.$ti-icon-sort-descending);
+    }
+
+    .asc::after {
+      @include variants.ti-icon-variant(tabler-icons.$ti-icon-sort-ascending);
+    }
+  }
+}
+
+#query_form_content {
+  #options {
+    margin-left: 0;
+    padding: (variables.$line-height-computed * .5) 0;
+
+    .icon {
+      top: 0;
+      left: 0;
+    }
+  }
+}
+
+.controller-articles,
+.controller-categories {
+  #sidebar-wrapper {
+    #options {
+      .icon {
+        position: initial;
+
+        &.icon-del:hover::before {
+          color: variables.$link-hover-color;
+        }
+      }
+
+      ul.watchers {
+        margin-left: variables.$sidebar-padding-horizontal;
+
+        & > li {
+          margin-bottom: variables.$sidebar-padding-vertical;
+          padding-right: variables.$sidebar-padding-horizontal;
+        }
+
+        .avatar:not(.gravatar) {
+          margin: 0 .5em .5em 0;
+        }
+
+        .user {
+          display: inline;
+          padding: 0;
+          border-width: 0;
+          color: variables.$link-color;
+
+          &:hover {
+            background-color: transparent;
+            color: variables.$link-hover-color;
+            text-decoration: variables.$link-hover-decoration;
+          }
+
+          @media screen and (max-width: variables.$redmine-responsive-max) {
+            color: variables.$flyout-menu-link;
+          }
+        }
+
+        @media screen and (max-width: variables.$redmine-responsive-max) {
+          margin-left: variables.$padding-large-horizontal;
+          padding-top: variables.$padding-small-vertical;
+        }
+      }
+    }
+
+    h3 + .autoscroll {
+      margin-bottom: 0;
+
+      table.list {
+        tr:hover,
+        td {
+          background-color: transparent;
+        }
+
+        tr {
+          td {
+            padding-top: .25em;
+            padding-bottom: .25em;
+
+            @media screen and (max-width: variables.$redmine-responsive-max) {
+              height: auto;
+              padding: variables.$padding-large-vertical variables.$padding-large-horizontal;
+              line-height: variables.$line-height-base;
+            }
+          }
+
+          @media screen and (max-width: variables.$redmine-responsive-max) {
+            border-top: 1px solid #ffffff1a;
+
+            &:first-child {
+              border-top: none;
+            }
+          }
+        }
+      }
+    }
+
+    br {
+      display: none;
+    }
+
+    @media screen and (max-width: variables.$redmine-responsive-max) {
+      #options {
+        margin-left: 0;
+        border-top: 1px solid #ffffff1a;
+
+        li:not(:last-child) a {
+          padding-left: variables.$padding-large-horizontal;
+        }
+      }
+    }
+  }
+
+  #content .contextual .icon-add::before {
+    color: variables.$brand-success;
+  }
+
+  .articles,
+  .category-articles {
+    div.flex-item {
+      box-shadow: variables.$panel-shadow;
+
+      &:last-child {
+        margin-bottom: variables.$padding-base-vertical;
+      }
+    }
+  }
+}
+
+.controller-articles {
+  .other-formats + .wiki h1 {
+    margin-top: .5em;
+    margin-bottom: .5em;
+  }
+
+  .tab-content {
+    .article-info,
+    #comments h4 {
+      color: variables.$text-color-light;
+    }
+
+    #comments h4 {
+      padding-bottom: .2em;
+      border-bottom: 1px solid variables.$tab-border;
+    }
+
+    #article {
+      padding-right: 0;
+      padding-left: 0;
+    }
+  }
+
+  .star-rating-control {
+    display: flex;
+
+    .star-rating {
+      float: none;
+    }
+  }
+
+  #sidebar-wrapper {
+    .rating-title {
+      margin-top: variables.$line-height-computed * 1.5;
+    }
+
+    @media screen and (max-width: variables.$redmine-responsive-max) {
+      .rating-title {
+        height: auto;
+        margin: 0;
+        padding: variables.$padding-base-vertical variables.$padding-base-horizontal;
+        border-top: 1px solid variables.$flyout-menu-header-border;
+        border-bottom: 1px solid variables.$flyout-menu-header-border;
+        background-color: variables.$flyout-menu-header-bg;
+        color: variables.$flyout-menu-header-text;
+        font-size: 0.6875rem;
+        font-weight: 500;
+        line-height: variables.$line-height-base;
+        text-transform: uppercase;
+      }
+
+      #article-ratings,
+      #taglist {
+        margin: variables.$padding-small-vertical 0;
+        padding-left: variables.$padding-large-horizontal;
+      }
+
+      .autoscroll + br + #taglist {
+        display: flex;
+        flex-wrap: wrap;
+        padding-left: 0;
+
+        h3,
+        .taglist-divider {
+          flex-basis: 100%;
+        }
+
+        .taglist-divider {
+          margin: variables.$padding-large-vertical 0;
+        }
+
+        .tag {
+          margin: variables.$padding-small-vertical;
+        }
+      }
+    }
+  }
+}
+
+.controller-categories {
+  #sidebar-wrapper {
+    #taglist {
+      display: flex;
+      flex-wrap: wrap;
+
+      h3,
+      .taglist-divider {
+        flex-basis: 100%;
+      }
+
+      .taglist-divider {
+        margin: variables.$padding-large-vertical 0;
+      }
+
+      .tag {
+        margin: variables.$padding-small-vertical;
+      }
     }
   }
 }

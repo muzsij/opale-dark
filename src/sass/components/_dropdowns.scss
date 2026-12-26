@@ -39,7 +39,7 @@
   &-items {
     max-height: 400px;
     overflow: auto;
-    color: variables.$gray-600;
+    color: variables.$text-color-light;
 
     &:empty {
       border: 0;
@@ -168,4 +168,37 @@
   .drdn-content {
     top: variables.$input-height-base;
   }
+}
+
+.dropdown-trigger:focus {
+  text-decoration: none;
+}
+
+div.dropdown-content {
+  @include shadows.nice-shadow(2);
+
+  border: none;
+  border-radius: variables.$border-radius-base;
+  background-color: variables.$body-bg;
+  color: variables.$text-color-light;
+
+  li {
+    margin-right: 0;
+    float: none;
+
+    a {
+      margin: 3px;
+      border-radius: variables.$border-radius-base;
+      color: variables.$text-color-light;
+
+      &:hover {
+        background-color: variables.$pagination-hover-bg;
+        color: variables.$pagination-color;
+      }
+    }
+  }
+}
+
+div.dropdown-divider {
+  border-block-start: 1px solid variables.$toc-border;
 }

@@ -167,7 +167,6 @@ body {
 
       &__avatar {
         img.gravatar {
-          top: 0;
           padding: 5px;
         }
       }
@@ -184,6 +183,10 @@ body {
 
         p {
           padding-left: variables.$padding-large-horizontal;
+        }
+
+        #sidebar-wrapper {
+          margin-left: 0;
         }
 
         div.wiki {
@@ -214,6 +217,16 @@ body {
 
           &::before {
             @include variants.ti-icon-variant(tabler-icons.$ti-icon-user-plus);
+
+            margin-right: 6px;
+          }
+        }
+
+        &.my-profile {
+          @include variants.ti-icon-style;
+
+          &::before {
+            @include variants.ti-icon-variant(tabler-icons.$ti-icon-id);
 
             margin-right: 6px;
           }
@@ -254,6 +267,10 @@ body {
           li {
             display: flex;
 
+            &:first-child {
+              border-top: none;
+            }
+
             a {
               flex: 1 1 auto;
             }
@@ -277,14 +294,15 @@ body {
       a {
         &,
         &:hover,
-        &:focus {
+        &:focus,
+        .icon {
           color: variables.$flyout-menu-link;
 
-          svg.icon-svg {
+          svg.icon-svg:not(.icon-svg-filled) {
             stroke: variables.$flyout-menu-link;
           }
 
-          span {
+          span:not(.avatar) {
             color: inherit !important; // stylelint-disable-line declaration-no-important
           }
         }
@@ -343,16 +361,18 @@ body {
         }
       }
 
-      #admin-menu {
-        a {
-          background-position: 8px center !important; // stylelint-disable-line declaration-no-important
+      #admin-menu li {
+        & > a {
+          padding-left: variables.$padding-large-horizontal;
 
-          &.additionals {
-            padding-left: 32px !important; // stylelint-disable-line declaration-no-important
+          .icon-svg {
+            margin-top: -5px;
+          }
+        }
 
-            &::before {
-              margin-right: variables.$padding-small-vertical;
-            }
+        & > a:not(.selected) {
+          .icon-svg {
+            stroke: variables.$flyout-menu-text;
           }
         }
       }
@@ -372,6 +392,7 @@ body {
           li {
             margin: (variables.$line-height-computed * .5) 0 0;
             padding: 0;
+            border-top: none;
 
             img.gravatar {
               top: 0;
@@ -576,12 +597,6 @@ body {
 
     #tracker_project_ids.box:last-child {
       margin-bottom: variables.$line-height-computed;
-    }
-  }
-
-  @media screen and (max-width: variables.$screen-md-max) {
-    #main-menu.tabs {
-      overflow: hidden;
     }
   }
 

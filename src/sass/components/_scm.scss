@@ -25,7 +25,7 @@
 
 ul.properties {
   padding: 0;
-  color: variables.$gray-700;
+  color: variables.$text-color-light;
   font-size: variables.$font-size-small;
 
   li {
@@ -60,7 +60,8 @@ tr.changeset {
     }
   }
 
-  ul {
+  ul,
+  ol {
     margin-top: 0;
     margin-bottom: 0;
   }
